@@ -53,6 +53,11 @@ public class MainService {
 			System.out.println("min vert: " + min);
 			double max = getMax(mas);
 			System.out.println("max vert: " + max);
+			double[] mas_sorted = arraySort(mas);
+			for(double tempB : mas_sorted) {
+				System.out.println(tempB);
+			}
+
 		}
 		catch (Exception e) {
 			System.out.println(e.getMessage());
@@ -130,6 +135,18 @@ public class MainService {
 		}
 		return res;
 	}
-	//private static double[] arraySort(double[] array)
+	private static double[] arraySort(double[] array) {
+		for (int i = 0; i < array.length; i++) {
+			for (int j = i+1; j < array.length-1; j++) {
+				if (array[i] > array[j]) {
+					double temp = array[j];
+					array[j] = array[i];
+					array[i] = temp;
+				}
+			}
+		}
+		return array;
+		
+	}
 }
 
